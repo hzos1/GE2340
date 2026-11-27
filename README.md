@@ -16,11 +16,12 @@ Place and time are simulated, so these offline scores are not live campus accura
 ## Run the demo
 
 ```bash
-pip install -r requirements.txt
-python app/server.py
+python3.11 -m venv .venv
+.venv/bin/python -m pip install -r requirements.txt
+.venv/bin/python app/server.py
 ```
 
-On Windows, you can also double-click `Open Web App Windows.bat`. On macOS, open `Open Web App Mac.command` in Terminal.
+On macOS, double-click `Open Web App Mac.command`; it creates `.venv` and installs missing dependencies the first time. On Windows, you can double-click `Open Web App Windows.bat`.
 
 Open http://127.0.0.1:8765
 
