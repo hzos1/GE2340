@@ -1,0 +1,1070 @@
+{
+  "group": {
+    "course": "GE2340",
+    "group": "26",
+    "title": "Lost-and-Found Image/Text Matcher",
+    "members": [
+      {
+        "name": "So Shing Hin",
+        "id": "59687520"
+      },
+      {
+        "name": "Tu Kwan Yiu",
+        "id": "60175669"
+      },
+      {
+        "name": "Chan Kai Shun",
+        "id": "59696515"
+      }
+    ]
+  },
+  "seed": 26,
+  "dataset": {
+    "total_photos": 716,
+    "gallery": 298,
+    "by_split": {
+      "train": 418,
+      "val": 149,
+      "test": 149
+    },
+    "by_category": {
+      "bottle": 172,
+      "key": 72,
+      "earphone": 120,
+      "laptop": 180,
+      "watch": 172
+    },
+    "by_colour": {
+      "gray": 340,
+      "brown": 41,
+      "orange": 23,
+      "yellow": 8,
+      "blue": 70,
+      "green": 12,
+      "red": 9,
+      "black": 166,
+      "white": 31,
+      "pink": 7,
+      "purple": 9
+    },
+    "sources": {
+      "key": "Kaggle Key-Images (Faique Ali, 2024)",
+      "bottle": "Kaggle Bottles Synthetic Images (Fih, 2022)",
+      "earphone": "Kaggle headset photos (headphone / headphone2 folders)",
+      "laptop": "Kaggle laptop photos (notebook / notebook2 / notebook3 / notebook4 folders)",
+      "watch": "Kaggle watch photos (watch / digital watch / smart watch folders)"
+    }
+  },
+  "models": {
+    "clip": "ViT-B/32 (openai)",
+    "cnn": "MobileNetV3-Small (ImageNet, frozen)",
+    "heads": "Multinomial logistic regression (softmax) on frozen CNN features",
+    "matcher": "Logistic regression on category match, colour match, location distance, and time difference"
+  },
+  "fusion_weights": {
+    "visual": 0.45,
+    "location": 0.3,
+    "time": 0.25
+  },
+  "weight_search": [
+    {
+      "weights": {
+        "visual": 0.45,
+        "location": 0.3,
+        "time": 0.25
+      },
+      "recall_at_5": 0.912751677852349,
+      "mrr": 0.6751998662948608
+    },
+    {
+      "weights": {
+        "visual": 0.45,
+        "location": 0.25,
+        "time": 0.3
+      },
+      "recall_at_5": 0.9060402684563759,
+      "mrr": 0.6381632089614868
+    },
+    {
+      "weights": {
+        "visual": 0.55,
+        "location": 0.2,
+        "time": 0.25
+      },
+      "recall_at_5": 0.8926174496644296,
+      "mrr": 0.6207616329193115
+    },
+    {
+      "weights": {
+        "visual": 0.45,
+        "location": 0.2,
+        "time": 0.35
+      },
+      "recall_at_5": 0.8926174496644296,
+      "mrr": 0.6107399463653564
+    },
+    {
+      "weights": {
+        "visual": 0.55,
+        "location": 0.15,
+        "time": 0.3
+      },
+      "recall_at_5": 0.87248322147651,
+      "mrr": 0.5965217351913452
+    },
+    {
+      "weights": {
+        "visual": 0.55,
+        "location": 0.25,
+        "time": 0.2
+      },
+      "recall_at_5": 0.8590604026845637,
+      "mrr": 0.6307046413421631
+    },
+    {
+      "weights": {
+        "visual": 0.45,
+        "location": 0.15,
+        "time": 0.4
+      },
+      "recall_at_5": 0.8590604026845637,
+      "mrr": 0.5813148021697998
+    },
+    {
+      "weights": {
+        "visual": 0.55,
+        "location": 0.1,
+        "time": 0.35
+      },
+      "recall_at_5": 0.8456375838926175,
+      "mrr": 0.5669950842857361
+    },
+    {
+      "weights": {
+        "visual": 0.45,
+        "location": 0.1,
+        "time": 0.45
+      },
+      "recall_at_5": 0.825503355704698,
+      "mrr": 0.5348479151725769
+    },
+    {
+      "weights": {
+        "visual": 0.65,
+        "location": 0.1,
+        "time": 0.25
+      },
+      "recall_at_5": 0.8187919463087249,
+      "mrr": 0.5493369102478027
+    },
+    {
+      "weights": {
+        "visual": 0.55,
+        "location": 0.05,
+        "time": 0.4
+      },
+      "recall_at_5": 0.8187919463087249,
+      "mrr": 0.5351477265357971
+    },
+    {
+      "weights": {
+        "visual": 0.65,
+        "location": 0.05,
+        "time": 0.3
+      },
+      "recall_at_5": 0.8120805369127517,
+      "mrr": 0.5448816418647766
+    },
+    {
+      "weights": {
+        "visual": 0.55,
+        "location": 0.3,
+        "time": 0.15
+      },
+      "recall_at_5": 0.8053691275167785,
+      "mrr": 0.5929664969444275
+    },
+    {
+      "weights": {
+        "visual": 0.65,
+        "location": 0.15,
+        "time": 0.2
+      },
+      "recall_at_5": 0.7986577181208053,
+      "mrr": 0.5540196299552917
+    },
+    {
+      "weights": {
+        "visual": 0.45,
+        "location": 0.05,
+        "time": 0.5
+      },
+      "recall_at_5": 0.7718120805369127,
+      "mrr": 0.5013231039047241
+    },
+    {
+      "weights": {
+        "visual": 0.65,
+        "location": 0.2,
+        "time": 0.15
+      },
+      "recall_at_5": 0.7315436241610739,
+      "mrr": 0.5179421305656433
+    },
+    {
+      "weights": {
+        "visual": 0.75,
+        "location": 0.05,
+        "time": 0.2
+      },
+      "recall_at_5": 0.6912751677852349,
+      "mrr": 0.46295103430747986
+    },
+    {
+      "weights": {
+        "visual": 0.65,
+        "location": 0.25,
+        "time": 0.1
+      },
+      "recall_at_5": 0.5771812080536913,
+      "mrr": 0.4469229578971863
+    },
+    {
+      "weights": {
+        "visual": 0.75,
+        "location": 0.1,
+        "time": 0.15
+      },
+      "recall_at_5": 0.5570469798657718,
+      "mrr": 0.439598023891449
+    },
+    {
+      "weights": {
+        "visual": 0.75,
+        "location": 0.15,
+        "time": 0.1
+      },
+      "recall_at_5": 0.4966442953020134,
+      "mrr": 0.39015674591064453
+    },
+    {
+      "weights": {
+        "visual": 0.65,
+        "location": 0.3,
+        "time": 0.05
+      },
+      "recall_at_5": 0.46308724832214765,
+      "mrr": 0.33753979206085205
+    },
+    {
+      "weights": {
+        "visual": 0.85,
+        "location": 0.05,
+        "time": 0.1
+      },
+      "recall_at_5": 0.40268456375838924,
+      "mrr": 0.2982487976551056
+    },
+    {
+      "weights": {
+        "visual": 0.75,
+        "location": 0.2,
+        "time": 0.05
+      },
+      "recall_at_5": 0.38926174496644295,
+      "mrr": 0.28938227891921997
+    },
+    {
+      "weights": {
+        "visual": 0.85,
+        "location": 0.1,
+        "time": 0.05
+      },
+      "recall_at_5": 0.3624161073825503,
+      "mrr": 0.2300877422094345
+    }
+  ],
+  "linear_model": {
+    "coefficients": {
+      "category_match": 4.319263458251953,
+      "colour_match": 0.6827794313430786,
+      "location_distance": -3.055030584335327,
+      "time_difference": -6.870979309082031
+    },
+    "bias": 0.742462694644928
+  },
+  "classification": {
+    "val": {
+      "n": 149,
+      "category_accuracy": 0.9932885906040269,
+      "colour_accuracy": 0.5503355704697986,
+      "category_recall": {
+        "key": 1.0,
+        "bottle": 1.0,
+        "earphone": 0.96,
+        "laptop": 1.0,
+        "watch": 1.0
+      },
+      "colour_recall": {
+        "black": 0.6451612903225806,
+        "white": 0.25,
+        "gray": 0.6164383561643836,
+        "red": 1.0,
+        "orange": 0.5,
+        "yellow": 0.0,
+        "green": 0.0,
+        "blue": 0.38461538461538464,
+        "purple": 0.0,
+        "brown": 0.5454545454545454,
+        "pink": 0.0
+      }
+    },
+    "test": {
+      "n": 149,
+      "category_accuracy": 0.9664429530201343,
+      "colour_accuracy": 0.5302013422818792,
+      "category_recall": {
+        "key": 1.0,
+        "bottle": 1.0,
+        "earphone": 0.88,
+        "laptop": 0.975,
+        "watch": 0.9722222222222222
+      },
+      "colour_recall": {
+        "black": 0.48717948717948717,
+        "white": 0.2,
+        "gray": 0.6666666666666666,
+        "red": 1.0,
+        "orange": 0.16666666666666666,
+        "yellow": 0.0,
+        "blue": 0.5238095238095238,
+        "brown": 0.16666666666666666,
+        "pink": 0.5
+      }
+    },
+    "confusion_category": {
+      "labels": [
+        "key",
+        "bottle",
+        "earphone",
+        "laptop",
+        "watch"
+      ],
+      "matrix": [
+        [
+          12,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          36,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          1,
+          22,
+          0,
+          2
+        ],
+        [
+          0,
+          0,
+          1,
+          39,
+          0
+        ],
+        [
+          0,
+          1,
+          0,
+          0,
+          35
+        ]
+      ]
+    }
+  },
+  "val": {
+    "n_queries": 149,
+    "gallery_size": 298,
+    "methods": {
+      "random": {
+        "n": 149,
+        "recall_at_1": 0.003355704697986577,
+        "recall_at_5": 0.016778523489932886,
+        "mrr": 0.021060355924029592,
+        "median_rank": 149.5,
+        "by_category": {
+          "bottle": {
+            "n": 36,
+            "recall_at_1": 0.003355704697986577,
+            "recall_at_5": 0.016778523489932886,
+            "mrr": 0.021060355924029592,
+            "median_rank": 149.5
+          },
+          "earphone": {
+            "n": 25,
+            "recall_at_1": 0.003355704697986577,
+            "recall_at_5": 0.016778523489932886,
+            "mrr": 0.021060355924029592,
+            "median_rank": 149.5
+          },
+          "key": {
+            "n": 12,
+            "recall_at_1": 0.003355704697986577,
+            "recall_at_5": 0.016778523489932886,
+            "mrr": 0.021060355924029592,
+            "median_rank": 149.5
+          },
+          "laptop": {
+            "n": 40,
+            "recall_at_1": 0.003355704697986577,
+            "recall_at_5": 0.016778523489932886,
+            "mrr": 0.021060355924029592,
+            "median_rank": 149.5
+          },
+          "watch": {
+            "n": 36,
+            "recall_at_1": 0.003355704697986577,
+            "recall_at_5": 0.016778523489932886,
+            "mrr": 0.021060355924029592,
+            "median_rank": 149.5
+          }
+        }
+      },
+      "metadata_oracle": {
+        "n": 149,
+        "recall_at_1": 0.8053691275167785,
+        "recall_at_5": 0.9798657718120806,
+        "mrr": 0.8834481239318848,
+        "median_rank": 1.0,
+        "by_category": {
+          "key": {
+            "n": 12,
+            "recall_at_1": 0.75,
+            "recall_at_5": 1.0,
+            "mrr": 0.8499999642372131,
+            "median_rank": 1.0
+          },
+          "bottle": {
+            "n": 36,
+            "recall_at_1": 0.75,
+            "recall_at_5": 0.9444444444444444,
+            "mrr": 0.8396164178848267,
+            "median_rank": 1.0
+          },
+          "earphone": {
+            "n": 25,
+            "recall_at_1": 0.92,
+            "recall_at_5": 1.0,
+            "mrr": 0.9480000138282776,
+            "median_rank": 1.0
+          },
+          "laptop": {
+            "n": 40,
+            "recall_at_1": 0.85,
+            "recall_at_5": 1.0,
+            "mrr": 0.9145833849906921,
+            "median_rank": 1.0
+          },
+          "watch": {
+            "n": 36,
+            "recall_at_1": 0.75,
+            "recall_at_5": 0.9722222222222222,
+            "mrr": 0.8590067625045776,
+            "median_rank": 1.0
+          }
+        }
+      },
+      "clip_visual": {
+        "n": 149,
+        "recall_at_1": 0.03355704697986577,
+        "recall_at_5": 0.14093959731543623,
+        "mrr": 0.10809186846017838,
+        "median_rank": 27.0,
+        "by_category": {
+          "key": {
+            "n": 12,
+            "recall_at_1": 0.0,
+            "recall_at_5": 0.16666666666666666,
+            "mrr": 0.10833699256181717,
+            "median_rank": 10.5
+          },
+          "bottle": {
+            "n": 36,
+            "recall_at_1": 0.027777777777777776,
+            "recall_at_5": 0.16666666666666666,
+            "mrr": 0.11020463705062866,
+            "median_rank": 36.0
+          },
+          "earphone": {
+            "n": 25,
+            "recall_at_1": 0.08,
+            "recall_at_5": 0.24,
+            "mrr": 0.15759442746639252,
+            "median_rank": 25.0
+          },
+          "laptop": {
+            "n": 40,
+            "recall_at_1": 0.025,
+            "recall_at_5": 0.05,
+            "mrr": 0.07962944358587265,
+            "median_rank": 35.5
+          },
+          "watch": {
+            "n": 36,
+            "recall_at_1": 0.027777777777777776,
+            "recall_at_5": 0.1388888888888889,
+            "mrr": 0.1031455248594284,
+            "median_rank": 24.5
+          }
+        }
+      },
+      "clip_fusion": {
+        "n": 149,
+        "recall_at_1": 0.5167785234899329,
+        "recall_at_5": 0.912751677852349,
+        "mrr": 0.6751998662948608,
+        "median_rank": 1.0,
+        "by_category": {
+          "key": {
+            "n": 12,
+            "recall_at_1": 0.75,
+            "recall_at_5": 1.0,
+            "mrr": 0.8333333134651184,
+            "median_rank": 1.0
+          },
+          "bottle": {
+            "n": 36,
+            "recall_at_1": 0.3611111111111111,
+            "recall_at_5": 0.7777777777777778,
+            "mrr": 0.5225074291229248,
+            "median_rank": 3.0
+          },
+          "earphone": {
+            "n": 25,
+            "recall_at_1": 0.64,
+            "recall_at_5": 0.92,
+            "mrr": 0.7533800005912781,
+            "median_rank": 1.0
+          },
+          "laptop": {
+            "n": 40,
+            "recall_at_1": 0.55,
+            "recall_at_5": 1.0,
+            "mrr": 0.7425000071525574,
+            "median_rank": 1.0
+          },
+          "watch": {
+            "n": 36,
+            "recall_at_1": 0.4722222222222222,
+            "recall_at_5": 0.9166666666666666,
+            "mrr": 0.6461114883422852,
+            "median_rank": 2.0
+          }
+        }
+      },
+      "cnn_linear": {
+        "n": 149,
+        "recall_at_1": 0.46308724832214765,
+        "recall_at_5": 0.9463087248322147,
+        "mrr": 0.6499866843223572,
+        "median_rank": 2.0,
+        "by_category": {
+          "key": {
+            "n": 12,
+            "recall_at_1": 0.6666666666666666,
+            "recall_at_5": 0.9166666666666666,
+            "mrr": 0.7638888359069824,
+            "median_rank": 1.0
+          },
+          "bottle": {
+            "n": 36,
+            "recall_at_1": 0.3611111111111111,
+            "recall_at_5": 0.8888888888888888,
+            "mrr": 0.558664083480835,
+            "median_rank": 2.5
+          },
+          "earphone": {
+            "n": 25,
+            "recall_at_1": 0.6,
+            "recall_at_5": 0.96,
+            "mrr": 0.7577778100967407,
+            "median_rank": 1.0
+          },
+          "laptop": {
+            "n": 40,
+            "recall_at_1": 0.45,
+            "recall_at_5": 0.975,
+            "mrr": 0.6493750214576721,
+            "median_rank": 2.0
+          },
+          "watch": {
+            "n": 36,
+            "recall_at_1": 0.4166666666666667,
+            "recall_at_5": 0.9722222222222222,
+            "mrr": 0.6291667222976685,
+            "median_rank": 2.0
+          }
+        }
+      }
+    }
+  },
+  "test": {
+    "n_queries": 149,
+    "gallery_size": 298,
+    "methods": {
+      "random": {
+        "n": 149,
+        "recall_at_1": 0.003355704697986577,
+        "recall_at_5": 0.016778523489932886,
+        "mrr": 0.021060355924029592,
+        "median_rank": 149.5,
+        "by_category": {
+          "bottle": {
+            "n": 36,
+            "recall_at_1": 0.003355704697986577,
+            "recall_at_5": 0.016778523489932886,
+            "mrr": 0.021060355924029592,
+            "median_rank": 149.5
+          },
+          "earphone": {
+            "n": 25,
+            "recall_at_1": 0.003355704697986577,
+            "recall_at_5": 0.016778523489932886,
+            "mrr": 0.021060355924029592,
+            "median_rank": 149.5
+          },
+          "key": {
+            "n": 12,
+            "recall_at_1": 0.003355704697986577,
+            "recall_at_5": 0.016778523489932886,
+            "mrr": 0.021060355924029592,
+            "median_rank": 149.5
+          },
+          "laptop": {
+            "n": 40,
+            "recall_at_1": 0.003355704697986577,
+            "recall_at_5": 0.016778523489932886,
+            "mrr": 0.021060355924029592,
+            "median_rank": 149.5
+          },
+          "watch": {
+            "n": 36,
+            "recall_at_1": 0.003355704697986577,
+            "recall_at_5": 0.016778523489932886,
+            "mrr": 0.021060355924029592,
+            "median_rank": 149.5
+          }
+        }
+      },
+      "metadata_oracle": {
+        "n": 149,
+        "recall_at_1": 0.7919463087248322,
+        "recall_at_5": 0.9865771812080537,
+        "mrr": 0.880003035068512,
+        "median_rank": 1.0,
+        "by_category": {
+          "key": {
+            "n": 12,
+            "recall_at_1": 0.9166666666666666,
+            "recall_at_5": 1.0,
+            "mrr": 0.9583333134651184,
+            "median_rank": 1.0
+          },
+          "bottle": {
+            "n": 36,
+            "recall_at_1": 0.8333333333333334,
+            "recall_at_5": 0.9722222222222222,
+            "mrr": 0.8994107842445374,
+            "median_rank": 1.0
+          },
+          "earphone": {
+            "n": 25,
+            "recall_at_1": 0.76,
+            "recall_at_5": 1.0,
+            "mrr": 0.8513333201408386,
+            "median_rank": 1.0
+          },
+          "laptop": {
+            "n": 40,
+            "recall_at_1": 0.775,
+            "recall_at_5": 1.0,
+            "mrr": 0.8791666030883789,
+            "median_rank": 1.0
+          },
+          "watch": {
+            "n": 36,
+            "recall_at_1": 0.75,
+            "recall_at_5": 0.9722222222222222,
+            "mrr": 0.8553240299224854,
+            "median_rank": 1.0
+          }
+        }
+      },
+      "clip_visual": {
+        "n": 149,
+        "recall_at_1": 0.026845637583892617,
+        "recall_at_5": 0.1342281879194631,
+        "mrr": 0.10482985526323318,
+        "median_rank": 25.0,
+        "by_category": {
+          "key": {
+            "n": 12,
+            "recall_at_1": 0.08333333333333333,
+            "recall_at_5": 0.25,
+            "mrr": 0.20951305329799652,
+            "median_rank": 11.0
+          },
+          "bottle": {
+            "n": 36,
+            "recall_at_1": 0.0,
+            "recall_at_5": 0.05555555555555555,
+            "mrr": 0.05201306194067001,
+            "median_rank": 41.0
+          },
+          "earphone": {
+            "n": 25,
+            "recall_at_1": 0.04,
+            "recall_at_5": 0.16,
+            "mrr": 0.13518360257148743,
+            "median_rank": 18.0
+          },
+          "laptop": {
+            "n": 40,
+            "recall_at_1": 0.025,
+            "recall_at_5": 0.175,
+            "mrr": 0.11108056455850601,
+            "median_rank": 23.0
+          },
+          "watch": {
+            "n": 36,
+            "recall_at_1": 0.027777777777777776,
+            "recall_at_5": 0.1111111111111111,
+            "mrr": 0.09472804516553879,
+            "median_rank": 33.5
+          }
+        }
+      },
+      "clip_fusion": {
+        "n": 149,
+        "recall_at_1": 0.42953020134228187,
+        "recall_at_5": 0.8859060402684564,
+        "mrr": 0.6193397641181946,
+        "median_rank": 2.0,
+        "by_category": {
+          "key": {
+            "n": 12,
+            "recall_at_1": 0.75,
+            "recall_at_5": 1.0,
+            "mrr": 0.8361111283302307,
+            "median_rank": 1.0
+          },
+          "bottle": {
+            "n": 36,
+            "recall_at_1": 0.3611111111111111,
+            "recall_at_5": 0.8333333333333334,
+            "mrr": 0.5506889224052429,
+            "median_rank": 2.0
+          },
+          "earphone": {
+            "n": 25,
+            "recall_at_1": 0.56,
+            "recall_at_5": 1.0,
+            "mrr": 0.7500000596046448,
+            "median_rank": 1.0
+          },
+          "laptop": {
+            "n": 40,
+            "recall_at_1": 0.35,
+            "recall_at_5": 0.825,
+            "mrr": 0.5658458471298218,
+            "median_rank": 2.0
+          },
+          "watch": {
+            "n": 36,
+            "recall_at_1": 0.3888888888888889,
+            "recall_at_5": 0.8888888888888888,
+            "mrr": 0.5844348073005676,
+            "median_rank": 2.0
+          }
+        }
+      },
+      "cnn_linear": {
+        "n": 149,
+        "recall_at_1": 0.3624161073825503,
+        "recall_at_5": 0.9395973154362416,
+        "mrr": 0.5832840800285339,
+        "median_rank": 2.0,
+        "by_category": {
+          "key": {
+            "n": 12,
+            "recall_at_1": 0.8333333333333334,
+            "recall_at_5": 1.0,
+            "mrr": 0.8958333134651184,
+            "median_rank": 1.0
+          },
+          "bottle": {
+            "n": 36,
+            "recall_at_1": 0.3888888888888889,
+            "recall_at_5": 0.9444444444444444,
+            "mrr": 0.6212963461875916,
+            "median_rank": 2.0
+          },
+          "earphone": {
+            "n": 25,
+            "recall_at_1": 0.44,
+            "recall_at_5": 0.92,
+            "mrr": 0.659166693687439,
+            "median_rank": 2.0
+          },
+          "laptop": {
+            "n": 40,
+            "recall_at_1": 0.225,
+            "recall_at_5": 0.95,
+            "mrr": 0.49343258142471313,
+            "median_rank": 2.5
+          },
+          "watch": {
+            "n": 36,
+            "recall_at_1": 0.2777777777777778,
+            "recall_at_5": 0.9166666666666666,
+            "mrr": 0.488227516412735,
+            "median_rank": 3.0
+          }
+        }
+      }
+    }
+  },
+  "cases": [
+    {
+      "method": "clip_fusion",
+      "rank": 1,
+      "hit_at_5": true,
+      "query": {
+        "id": "test_000",
+        "target_id": "bottle_0137",
+        "category": "bottle",
+        "colour": "blue",
+        "location": "Li Dak Sum Yip Yio Chin Academic Building (AC2)",
+        "lost_time": "2026-11-08T09:06"
+      },
+      "top": [
+        {
+          "rank": 1,
+          "id": "bottle_0137",
+          "score": 0.8931061029434204,
+          "is_target": true
+        },
+        {
+          "rank": 2,
+          "id": "key_0055",
+          "score": 0.7409839630126953,
+          "is_target": false
+        },
+        {
+          "rank": 3,
+          "id": "bottle_0149",
+          "score": 0.7028130888938904,
+          "is_target": false
+        },
+        {
+          "rank": 4,
+          "id": "earphone_0099",
+          "score": 0.689460277557373,
+          "is_target": false
+        },
+        {
+          "rank": 5,
+          "id": "watch_0106",
+          "score": 0.6811957359313965,
+          "is_target": false
+        }
+      ]
+    },
+    {
+      "method": "clip_fusion",
+      "rank": 1,
+      "hit_at_5": true,
+      "query": {
+        "id": "test_036",
+        "target_id": "earphone_0096",
+        "category": "earphone",
+        "colour": "gray",
+        "location": "Student Residence",
+        "lost_time": "2026-11-14T06:53"
+      },
+      "top": [
+        {
+          "rank": 1,
+          "id": "earphone_0096",
+          "score": 0.9383150935173035,
+          "is_target": true
+        },
+        {
+          "rank": 2,
+          "id": "earphone_0110",
+          "score": 0.7477778196334839,
+          "is_target": false
+        },
+        {
+          "rank": 3,
+          "id": "bottle_0172",
+          "score": 0.7461371421813965,
+          "is_target": false
+        },
+        {
+          "rank": 4,
+          "id": "watch_0128",
+          "score": 0.7405841946601868,
+          "is_target": false
+        },
+        {
+          "rank": 5,
+          "id": "earphone_0075",
+          "score": 0.7342550754547119,
+          "is_target": false
+        }
+      ]
+    },
+    {
+      "method": "clip_fusion",
+      "rank": 1,
+      "hit_at_5": true,
+      "query": {
+        "id": "test_061",
+        "target_id": "key_0061",
+        "category": "key",
+        "colour": "black",
+        "location": "Student Residence",
+        "lost_time": "2026-10-24T11:21"
+      },
+      "top": [
+        {
+          "rank": 1,
+          "id": "key_0061",
+          "score": 0.8234255313873291,
+          "is_target": true
+        },
+        {
+          "rank": 2,
+          "id": "laptop_0164",
+          "score": 0.6807035207748413,
+          "is_target": false
+        },
+        {
+          "rank": 3,
+          "id": "laptop_0144",
+          "score": 0.6620686650276184,
+          "is_target": false
+        },
+        {
+          "rank": 4,
+          "id": "bottle_0158",
+          "score": 0.6602587699890137,
+          "is_target": false
+        },
+        {
+          "rank": 5,
+          "id": "laptop_0148",
+          "score": 0.657917320728302,
+          "is_target": false
+        }
+      ]
+    },
+    {
+      "method": "clip_fusion",
+      "rank": 26,
+      "hit_at_5": false,
+      "query": {
+        "id": "test_126",
+        "target_id": "watch_0150",
+        "category": "watch",
+        "colour": "black",
+        "location": "Run Run Shaw Creative Media Centre",
+        "lost_time": "2026-10-29T10:59"
+      },
+      "top": [
+        {
+          "rank": 1,
+          "id": "watch_0130",
+          "score": 0.7953121662139893,
+          "is_target": false
+        },
+        {
+          "rank": 2,
+          "id": "key_0060",
+          "score": 0.7473814487457275,
+          "is_target": false
+        },
+        {
+          "rank": 3,
+          "id": "watch_0127",
+          "score": 0.7392649054527283,
+          "is_target": false
+        },
+        {
+          "rank": 4,
+          "id": "watch_0158",
+          "score": 0.6783899068832397,
+          "is_target": false
+        },
+        {
+          "rank": 5,
+          "id": "watch_0134",
+          "score": 0.6587421894073486,
+          "is_target": false
+        }
+      ]
+    }
+  ],
+  "examples": [
+    {
+      "label": "Blue water bottle",
+      "query": {
+        "id": "test_000",
+        "target_id": "bottle_0137",
+        "category": "bottle",
+        "colour": "blue",
+        "location": "Li Dak Sum Yip Yio Chin Academic Building (AC2)",
+        "lost_time": "2026-11-08T09:06"
+      }
+    },
+    {
+      "label": "Gray earphone",
+      "query": {
+        "id": "test_036",
+        "target_id": "earphone_0096",
+        "category": "earphone",
+        "colour": "gray",
+        "location": "Student Residence",
+        "lost_time": "2026-11-14T06:53"
+      }
+    },
+    {
+      "label": "Black key",
+      "query": {
+        "id": "test_061",
+        "target_id": "key_0061",
+        "category": "key",
+        "colour": "black",
+        "location": "Student Residence",
+        "lost_time": "2026-10-24T11:21"
+      }
+    }
+  ],
+  "findings": [
+    "The test set has 149 lost-item queries. Each query is ranked against 298 found records that the classifiers never trained on. A search counts as successful when the correct record appears in the top 5.",
+    "CLIP with location and time reaches Recall@5 of 88.6% (MRR 0.619). CLIP visual similarity alone reaches 13.4%. The CNN plus linear classifier reaches 94.0%. Random ranking reaches 1.7%. An oracle that already knows the true category and colour reaches 98.7%.",
+    "Adding place and time lifts CLIP above visual similarity alone. The validation search set the weights to 0.45 visual, 0.30 place, and 0.25 time. Many photos share a colour name, so the short text prompt cannot pick one record by itself, and place and time break those ties.",
+    "The CNN plus linear classifier is ahead of CLIP on this split. Once the photo is reduced to category and colour, the learned weights can lean on place and time. That decision is easy to explain, and it can only use the colour names seen in training.",
+    "In the linear matcher, category agreement raises the probability (weight 4.32); colour agreement raises the probability (weight 0.68); location distance lowers the probability (weight -3.06); time difference lowers the probability (weight -6.87).",
+    "On held-out photos, the category softmax reaches 96.6% accuracy and the colour softmax reaches 53.0%. Colour labels come from an automatic dominant-colour reading, so backgrounds can make the labels noisy. The bottle photos are synthetic product shots, and the key set is small, so similar items remain hard to separate.",
+    "Campus place and time are simulated, which matches the data plan in the proposal. The system runs locally, and the public photos do not include student cards or faces. This version covers keys, water bottles, earphones, laptops, and watches. Phones and charging cables from the proposal are still missing."
+  ]
+}

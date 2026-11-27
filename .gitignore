@@ -1,0 +1,26 @@
+artifacts/retrain.log
+
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.env
+.env.*
+
+# Live uploads in the demo app
+app/data/photos/*
+!app/data/photos/.gitkeep
+app/data/vectors.npz
+app/data/records.json
+app/data/.test_dataset_seeded
+app/data/*.tmp.npz
+
+# Debug overlay, not the real campus map
+app/static/campus-map-grid.jpg
+
+# OS / editor
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
