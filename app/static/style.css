@@ -226,6 +226,7 @@ option { background: white; color: var(--ink); }
 .stage { min-width: 0; }
 .results { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
 .result-col { padding: 18px; }
+.primary-result { grid-column: 1 / -1; }
 .map-shell {
   border-radius: 20px;
   padding: 8px;

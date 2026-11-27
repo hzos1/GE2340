@@ -49,11 +49,8 @@ function fillHeader(counts) {
   document.querySelector("#statbar").hidden = false;
   const names = state.data.group.members.map((member) => member.name).join(" · ");
   document.querySelector("#members").textContent = names;
-  const weights = state.data.fusion_weights;
   document.querySelector("#formula").innerHTML =
-    `Matcher: <strong>${weights.visual.toFixed(2)}</strong> visual + ` +
-    `<strong>${weights.location.toFixed(2)}</strong> place + ` +
-    `<strong>${weights.time.toFixed(2)}</strong> time`;
+    `Final ranking score: <strong>50%</strong> CLIP + <strong>50%</strong> CNN linear matcher`;
 }
 
 function fillShared() {
@@ -315,6 +312,11 @@ function matchBody(hit, mode) {
       chip("#5b4ed6", `time ${pct(hit.time_part)}`)
     );
     body.append(bars, legend);
+  } else if (mode === "hybrid") {
+    const legend = document.createElement("div");
+    legend.className = "legend";
+    legend.textContent = `CLIP contribution ${pct(hit.clip_part)} · CNN contribution ${pct(hit.cnn_part)}.`;
+    body.append(legend);
   } else {
     const legend = document.createElement("div");
     legend.className = "legend";
@@ -326,7 +328,7 @@ function matchBody(hit, mode) {
 }
 
 function recordCanBeClaimed(hit, mode) {
-  return mode === "clip" && hit.kind === "found" && state.lastLostId &&
+  return mode === "hybrid" && hit.kind === "found" && state.lastLostId &&
     state.data.records.some((record) => record.id === hit.id && record.status === "available");
 }
 
@@ -365,16 +367,20 @@ function chip(color, text) {
 }
 
 function renderResults(prefix, payload) {
+  const hybrid = document.querySelector(`#${prefix}-hybrid`);
   const clip = document.querySelector(`#${prefix}-clip`);
   const linear = document.querySelector(`#${prefix}-linear`);
+  hybrid.className = payload.hybrid.length ? "" : "empty";
   clip.className = payload.clip.length ? "" : "empty";
   linear.className = payload.linear.length ? "" : "empty";
-  if (!payload.clip.length) {
+  if (!payload.hybrid.length && !payload.clip.length && !payload.linear.length) {
+    hybrid.textContent = payload.message || "No matching records yet.";
     clip.textContent = payload.message || "No matching records yet.";
     linear.textContent = payload.message || "No matching records yet.";
     renderMap(`${prefix}-map`, document.querySelector(`#${prefix}-location`).value, []);
     return;
   }
+  hybrid.replaceChildren(...payload.hybrid.map((hit) => matchCard(hit, "hybrid")));
   clip.replaceChildren(...payload.clip.map((hit) => matchCard(hit, "clip")));
   linear.replaceChildren(...payload.linear.map((hit) => matchCard(hit, "linear")));
   if (payload.clip.length === 1) {
@@ -389,7 +395,7 @@ function renderResults(prefix, payload) {
     note.textContent = "Visual score uses the uploaded photo.";
     clip.prepend(note);
   }
-  renderMap(`${prefix}-map`, document.querySelector(`#${prefix}-location`).value, payload.clip);
+  renderMap(`${prefix}-map`, document.querySelector(`#${prefix}-location`).value, payload.hybrid);
 }
 
 function formPayload(kind) {

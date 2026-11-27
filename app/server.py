@@ -56,6 +56,7 @@ def bootstrap() -> dict:
         "counts": STORE.counts(),
         "group": MODEL.metrics["group"],
         "fusion_weights": MODEL.metrics["fusion_weights"],
+        "hybrid_weights": MODEL.metrics.get("hybrid_weights", {"clip": 0.5, "cnn": 0.5}),
     }
 
 
