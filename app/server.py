@@ -22,7 +22,7 @@ sys.path.insert(0, str(ROOT))
 from src.campus import PLACES  # noqa: E402
 from src.search import embed_upload, load_model, search_found, search_lost  # noqa: E402
 from src.store import Store  # noqa: E402
-from src.vision import CATEGORIES, COLOURS, DISPLAY_CATEGORY  # noqa: E402
+from src.vision import CATEGORIES, COLOURS, DISPLAY_CATEGORY, dominant_colour, read_rgb_array  # noqa: E402
 
 STATIC = Path(__file__).resolve().parent / "static"
 ART = ROOT / "artifacts"
@@ -167,11 +167,18 @@ class Handler(BaseHTTPRequestHandler):
         try:
             if temp is not None:
                 clip_vector = embed_upload(temp)
+            category = str(body.get("category", ""))
+            colour = str(body.get("colour", ""))
+            if kind == "found":
+                if clip_vector is None:
+                    raise ValueError("A photo is required when reporting a found item.")
+                category = MODEL.predict_category(clip_vector)
+                colour = dominant_colour(read_rgb_array(temp))
             event_time = body.get("event_time") or body.get("lost_time") or body.get("found_time") or ""
             record = STORE.add(
                 kind=kind,
-                category=str(body.get("category", "")),
-                colour=str(body.get("colour", "")),
+                category=category,
+                colour=colour,
                 location=str(body.get("location", "")),
                 event_time=str(event_time),
                 note=str(body.get("note", "")),

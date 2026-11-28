@@ -30,6 +30,18 @@ class Model:
         self.bias = bias
         self.metrics = metrics
 
+    def predict_category(self, image_vector: np.ndarray) -> str:
+        """Predict the item category from a found-item photo with CLIP."""
+        vector = np.asarray(image_vector, dtype=np.float32).reshape(-1)
+        norm = float(np.linalg.norm(vector))
+        if norm < 1e-8:
+            raise ValueError("Could not read a visual embedding from that photo.")
+        vector /= norm
+        labels = list(self.text)
+        scores = np.asarray([float(vector @ self.text[label]) for label in labels])
+        _, category = labels[int(np.argmax(scores))]
+        return category
+
 
 def load_model() -> Model:
     metrics = json.loads((ART / "metrics.json").read_text(encoding="utf-8"))

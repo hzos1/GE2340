@@ -105,9 +105,18 @@ function addFilter(container, group, value, label) {
 function buildForm(kind) {
   const root = document.querySelector(`#${kind}-fields`);
   root.replaceChildren();
+  if (kind === "lost") {
+    root.append(
+      field("Category", select(`${kind}-category`, state.data.categories.map((item) => [item.id, item.label]))),
+      colourField(kind)
+    );
+  } else {
+    const hint = document.createElement("p");
+    hint.className = "hint wide";
+    hint.textContent = "The system predicts the item category and estimates its dominant colour from the required photo.";
+    root.append(hint);
+  }
   root.append(
-    field("Category", select(`${kind}-category`, state.data.categories.map((item) => [item.id, item.label]))),
-    colourField(kind),
     field(
       kind === "found" ? "Found at" : "Last seen at",
       select(
@@ -401,8 +410,10 @@ function renderResults(prefix, payload) {
 function formPayload(kind) {
   return {
     kind,
-    category: document.querySelector(`#${kind}-category`).value,
-    colour: document.querySelector(`#${kind}-colour`).value,
+    ...(kind === "lost" ? {
+      category: document.querySelector(`#${kind}-category`).value,
+      colour: document.querySelector(`#${kind}-colour`).value,
+    } : {}),
     location: document.querySelector(`#${kind}-location`).value,
     event_time: document.querySelector(`#${kind}-time`).value,
     note: document.querySelector(`#${kind}-note`).value,
@@ -434,7 +445,9 @@ async function onSubmit(kind, event) {
     fillHeader(payload.counts);
     renderRecords();
     notice.hidden = false;
-    notice.textContent = `Saved ${payload.record.id}. Open Database to see every live record.`;
+    notice.textContent = kind === "found"
+      ? `Saved ${payload.record.id}. The system identified a ${payload.record.colour} ${payload.record.category_label}. Open Database to see every live record.`
+      : `Saved ${payload.record.id}. Open Database to see every live record.`;
     if (payload.matches) renderResults(kind, payload.matches);
     clearPhoto(kind);
   } catch (err) {

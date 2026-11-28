@@ -1,10 +1,10 @@
 # GE2340 Group 26 · Lost-and-Found Image/Text Matcher
 
-CityUHK campus matcher for lost and found reports. The app ranks candidate pairs with a 50/50 hybrid score: CLIP ViT-B/32 image-text similarity fused with place and time, averaged with a CNN-based binary logistic matcher using category, colour, place, and time. The CNN uses frozen MobileNetV3-Small features.
+CityUHK campus matcher for lost and found reports. The app ranks candidate pairs with a 50/50 hybrid score: CLIP ViT-B/32 visual similarity fused with place and time, averaged with a logistic pair matcher using category, colour, place, and time. The pair matcher was trained using frozen MobileNetV3-Small features and CNN-predicted attributes.
 
 The web app stores records locally in `app/data/`. On its first run, it imports the held-out test gallery and synthetic test queries as clearly labelled demo records (298 found items and 149 lost reports). New uploads are saved in the same database and ranked with the trained matcher; uploads do not retrain the model.
 
-The app's recommended ranking averages CLIP's fused image/place/time score and the CNN binary logistic-regression probability at 50% each, then shows the five highest-scoring records. The held-out synthetic results are grouped by task in `train_model.ipynb` and `artifacts/metrics.json`:
+In the live app, lost reporters enter category and colour and may add a photo. Found-item reporters upload a required photo; CLIP predicts its category and image analysis estimates its dominant colour. The app averages the fused CLIP score and logistic pair-match score at 50% each, then shows the five highest-scoring records. Uploads do not retrain the models. The held-out synthetic results are grouped by task in `train_model.ipynb` and `artifacts/metrics.json`:
 
 - **CNN label classification (test, 149 photos):** category accuracy 96.6%; colour accuracy 53.0%.
 - **Lost report → found item (test, 149 queries against 298 photos):** CLIP visual-only Recall@5 13.4%; CLIP + place/time 88.6%; CNN + logistic regression 94.0%; 50/50 hybrid 96.6%. Random baseline is 1.7%; true-category-and-colour oracle is 98.7%.
