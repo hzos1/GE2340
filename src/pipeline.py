@@ -8,13 +8,16 @@ Run from the project folder:
 from __future__ import annotations
 
 import json
+import sys
 from collections import Counter
 from datetime import datetime, timedelta
 from pathlib import Path
 
 import matplotlib
 
-matplotlib.use("Agg")
+# Notebooks keep the inline backend so plots can be shown. Scripts save files only.
+if "ipykernel" not in sys.modules:
+    matplotlib.use("Agg")
 import matplotlib.pyplot as plt
 import numpy as np
 from sklearn.linear_model import LogisticRegression
@@ -567,11 +570,22 @@ def write_findings(metrics: dict) -> list[str]:
     return lines
 
 
+def _chart_font() -> str:
+    from matplotlib import font_manager
+
+    installed = {font.name for font in font_manager.fontManager.ttflist}
+    for name in ("Helvetica Neue", "PingFang HK", "Arial", "Helvetica", "DejaVu Sans"):
+        if name in installed:
+            return name
+    return "DejaVu Sans"
+
+
 def save_figures(metrics: dict, figure_dir: Path) -> None:
     figure_dir.mkdir(parents=True, exist_ok=True)
+    plt.close("all")
     plt.rcParams.update(
         {
-            "font.family": "Segoe UI",
+            "font.family": _chart_font(),
             "axes.spines.top": False,
             "axes.spines.right": False,
             "axes.edgecolor": "#1c2430",
